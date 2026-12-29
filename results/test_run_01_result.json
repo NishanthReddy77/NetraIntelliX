@@ -1,0 +1,91 @@
+{
+  "screening_id": "test_run_01",
+  "image_id": "001639a390f0",
+  "timestamp": "2026-09-18T14:10:14.724158",
+  "image_path": "data/train_images/001639a390f0.png",
+  "quality": {
+    "status": "BORDERLINE",
+    "score": 58.7,
+    "focus_score": 3.67,
+    "brightness_score": 74.71,
+    "fov_score": 0.7459,
+    "message": "Image sharpness is marginal. Consider recapturing with better focus.",
+    "details": {
+      "focus_score": 3.67,
+      "brightness_score": 74.71,
+      "fov_score": 0.7459,
+      "image_shape": [
+        2136,
+        3216,
+        3
+      ],
+      "focus_status": "BORDERLINE",
+      "brightness_status": "GRADEABLE",
+      "fov_status": "GRADEABLE"
+    }
+  },
+  "prediction": {
+    "level": 4,
+    "severity": "Proliferative Diabetic Retinopathy",
+    "confidence": 0.986867,
+    "confidence_pct": "98.69%",
+    "probabilities": [
+      0.000111,
+      0.000702,
+      0.0089,
+      0.00342,
+      0.986867
+    ],
+    "referable": true,
+    "referable_label": "YES"
+  },
+  "explainability": {
+    "original_path": "results\\test_run_01_original.jpg",
+    "heatmap_path": "results\\test_run_01_gradcam.jpg",
+    "combined_path": "results\\test_run_01_combined.jpg",
+    "predicted_class": 4,
+    "session_id": "test_run_01"
+  },
+  "lesion_evidence": {
+    "evidence": [
+      {
+        "type": "vessel_map",
+        "label": "Vessel Enhancement (Experimental)",
+        "description": "Retinal vessel map generated using green-channel morphological processing. This is a heuristic enhancement, not a trained segmentation model.",
+        "confidence": "EXPERIMENTAL",
+        "image_path": "results\\test_run_01_vessels.jpg"
+      },
+      {
+        "type": "bright_lesions",
+        "label": "Bright Lesion Candidates (Experimental)",
+        "description": "Bright regions detected using intensity thresholding. May correspond to exudates or reflection artifacts. Not a validated exudate detection.",
+        "confidence": "EXPERIMENTAL",
+        "image_path": "results\\test_run_01_bright_lesions.jpg"
+      },
+      {
+        "type": "dark_lesions",
+        "label": "Dark Lesion Candidates (Experimental)",
+        "description": "Dark regions detected using background subtraction on the green channel. May correspond to hemorrhages or microaneurysms. Not a validated lesion detection.",
+        "confidence": "EXPERIMENTAL",
+        "image_path": "results\\test_run_01_dark_lesions.jpg"
+      },
+      {
+        "type": "optic_disc",
+        "label": "Optic Disc Localization (Experimental)",
+        "description": "Estimated optic disc location based on brightest region in the red channel. This is a heuristic approximation, not a trained segmentation.",
+        "confidence": "EXPERIMENTAL",
+        "image_path": "results\\test_run_01_optic_disc.jpg"
+      }
+    ],
+    "disclaimer": "All retinal evidence shown below is generated using experimental image-processing heuristics. These are NOT clinically validated detections. A qualified ophthalmologist must review all findings."
+  },
+  "review": {
+    "status": "PENDING",
+    "reviewer": null,
+    "comments": null,
+    "reviewed_at": null,
+    "override_level": null
+  },
+  "status": "COMPLETED",
+  "error_message": null
+}

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv
+
+# Data & Models (preserve trained model)
+data/train_images/*
+data/test_images/*
+!models/netraintellix_resnet18.pth
+
+# Frontend Node
+app/frontend/node_modules/
+app/frontend/dist/
+app/frontend/.vite/
+
+# Outputs & Session Artifacts
+uploads/*
+!uploads/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,61 @@
+
+======================================================================
+NETRAINTELLIX MODEL EVALUATION REPORT
+======================================================================
+Evaluated Model: models/netraintellix_resnet18.pth
+Evaluation Samples: 733
+Device: cuda
+
+1. OVERALL CLASSIFICATION PERFORMANCE
+----------------------------------------------------------------------
+Accuracy:         76.53%
+Macro Precision:  67.68%
+Macro Recall:     57.91%
+Macro F1 Score:   59.79%
+
+2. REFERABLE DR SCREENING PERFORMANCE (Level 2+)
+----------------------------------------------------------------------
+Referable DR Sensitivity: 97.54%
+Referable DR Specificity: 81.47%
+Referable DR Accuracy:    87.72%
+ROC-AUC Score:            0.9560
+PR-AUC Score:             0.9108
+
+Confusion Matrix (Referable DR):
+  True Positives (TP):  278
+  True Negatives (TN):  365
+  False Positives (FP): 83
+  False Negatives (FN): 7
+
+3. PER-CLASS METRICS
+----------------------------------------------------------------------
+Level 0 (No Diabetic Retinopathy):
+  Precision: 98.49%
+  Recall:    91.06%
+  F1-Score:  94.63%
+  Support:   358
+
+Level 1 (Mild Diabetic Retinopathy):
+  Precision: 73.17%
+  Recall:    33.33%
+  F1-Score:  45.80%
+  Support:   90
+
+Level 2 (Moderate Diabetic Retinopathy):
+  Precision: 58.42%
+  Recall:    86.29%
+  F1-Score:  69.67%
+  Support:   197
+
+Level 3 (Severe Diabetic Retinopathy):
+  Precision: 33.33%
+  Recall:    36.84%
+  F1-Score:  35.00%
+  Support:   38
+
+Level 4 (Proliferative Diabetic Retinopathy):
+  Precision: 75.00%
+  Recall:    42.00%
+  F1-Score:  53.85%
+  Support:   50
+

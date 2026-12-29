@@ -1,0 +1,127 @@
+# =============================================================================
+# NetraIntelliX Configuration
+# Explainable AI-Powered Diabetic Retinopathy Screening Platform
+# =============================================================================
+
+# --- Paths ---
+paths:
+  model_checkpoint: "models/netraintellix_resnet18.pth"
+  results_dir: "results"
+  reports_dir: "reports"
+  uploads_dir: "uploads"
+
+# --- Dataset Configuration ---
+datasets:
+  aptos2019:
+    name: "APTOS 2019 Blindness Detection"
+    csv_file: "data/train.csv"
+    image_dir: "data/train_images"
+    image_extension: ".png"
+    num_classes: 5
+    class_names:
+      0: "No Diabetic Retinopathy"
+      1: "Mild Diabetic Retinopathy"
+      2: "Moderate Diabetic Retinopathy"
+      3: "Severe Diabetic Retinopathy"
+      4: "Proliferative Diabetic Retinopathy"
+    # Approximate class distribution in APTOS 2019 training set
+    class_counts: [1805, 370, 999, 193, 295]
+
+  # Extension points for future datasets
+  idrid:
+    name: "IDRiD (Indian Diabetic Retinopathy Image Dataset)"
+    csv_file: "data/idrid/labels.csv"
+    image_dir: "data/idrid/images"
+    image_extension: ".jpg"
+    num_classes: 5
+    enabled: false
+
+  drive:
+    name: "DRIVE (Digital Retinal Images for Vessel Extraction)"
+    image_dir: "data/drive/images"
+    mask_dir: "data/drive/masks"
+    enabled: false
+
+  messidor2:
+    name: "Messidor-2"
+    csv_file: "data/messidor2/labels.csv"
+    image_dir: "data/messidor2/images"
+    enabled: false
+
+# --- Active Dataset ---
+active_dataset: "aptos2019"
+
+# --- Preprocessing ---
+preprocessing:
+  target_size: [224, 224]
+  clahe_clip_limit: 2.0
+  clahe_grid_size: [8, 8]
+  black_border_threshold: 10
+  # ImageNet normalization (must match training)
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+# --- Image Quality Assessment ---
+quality:
+  # Focus score thresholds (Laplacian variance)
+  focus_unusable_threshold: 1.0
+  focus_borderline_threshold: 15.0
+
+  # Brightness thresholds (mean grayscale intensity 0-255)
+  brightness_too_dark: 25
+  brightness_dark_borderline: 45
+  brightness_too_bright: 235
+  brightness_bright_borderline: 220
+
+  # Field of view - retinal coverage ratio
+  fov_unusable_threshold: 0.05
+  fov_borderline_threshold: 0.15
+
+  # Composite quality score weights
+  weights:
+    focus: 0.4
+    brightness: 0.3
+    fov: 0.3
+
+# --- Model ---
+model:
+  architecture: "resnet18"
+  num_classes: 5
+  target_layer: "layer4"  # For Grad-CAM
+
+# --- Training (reference only, not auto-executed) ---
+training:
+  batch_size: 8
+  learning_rate: 0.00005
+  num_epochs: 5
+  optimizer: "adam"
+  seed: 42
+  val_split: 0.2
+  stratified: true
+
+# --- Referable DR ---
+referable_dr:
+  # Levels considered referable (positive class)
+  positive_levels: [2, 3, 4]
+  # Levels considered non-referable (negative class)
+  negative_levels: [0, 1]
+
+# --- API / Backend ---
+api:
+  max_upload_size_mb: 10
+  allowed_extensions: [".png", ".jpg", ".jpeg"]
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["http://localhost:5173", "http://localhost:3000", "http://localhost:8501"]
+
+# --- Screening Report ---
+report:
+  title: "NetraIntelliX"
+  subtitle: "Explainable AI-Powered Diabetic Retinopathy Screening"
+  disclaimer: >
+    This is an AI-assisted screening result for research and prototype use only.
+    Final clinical interpretation requires review by a qualified ophthalmologist.
+    This system does not provide autonomous clinical diagnosis.
+  gradcam_note: >
+    The heatmap highlights image regions that contributed most to the model's
+    prediction. It does not by itself identify or confirm specific retinal lesions.

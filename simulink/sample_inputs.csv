@@ -1,0 +1,14 @@
+Parameter,Value,Unit,Description
+num_screening_centers,10,centers,Number of rural vision centers / PHCs
+num_ophthalmologists,2,specialists,District hospital reviewing specialists
+working_hours_per_day,8,hours,Daily operating hours
+annual_target_patients,50000,patients,Target district population per year
+working_days_per_year,300,days,Operating days per year
+images_per_patient,2,images,Left and right eye fundus captures
+acquisition_time_per_image_sec,120,seconds,Patient positioning and camera capture time
+image_file_size_mb,3.5,MB,Average image size
+phc_bandwidth_mbps,5.0,Mbps,Upload internet connection speed
+ai_inference_time_sec,0.85,seconds,NetraIntelliX PyTorch GPU screening execution time
+quality_rejection_rate,0.08,ratio,Fraction of ungradable images requiring recapture (8%)
+referable_dr_rate,0.22,ratio,Fraction of screened cases flagged Level 2+ (22%)
+specialist_review_time_sec,180,seconds,Ophthalmologist review and signoff time per patient

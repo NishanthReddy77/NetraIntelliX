@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetraIntelliX Screening Report - {{ screening_id }}</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-accent: #0284c7;
+            --surface: #ffffff;
+            --background: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+        }
+
+        @media print {
+            body { background: white !important; margin: 0; padding: 0; }
+            .no-print { display: none !important; }
+            .report-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            margin: 0;
+            padding: 24px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .report-card {
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            padding: 32px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .meta-box {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-referable-yes { background: #fee2e2; color: #991b1b; }
+        .badge-referable-no { background: #dcfce7; color: #166534; }
+        .badge-quality-gradeable { background: #e0f2fe; color: #075985; }
+        .badge-quality-borderline { background: #fef3c7; color: #92400e; }
+        .badge-quality-unusable { background: #fee2e2; color: #991b1b; }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary-accent);
+            padding-left: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .info-panel {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 4px;
+        }
+
+        .image-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .image-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .image-caption {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .disclaimer-box {
+            background-color: #fffbebf8;
+            border: 1px solid #fef3c7;
+            border-left: 4px solid var(--warning);
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 12px;
+            color: #78350f;
+            margin-top: 28px;
+        }
+
+        .reviewer-section {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="report-card">
+            <div class="header">
+                <div>
+                    <div class="brand-title">NetraIntelliX</div>
+                    <div class="brand-subtitle">Explainable AI-Powered Diabetic Retinopathy Screening</div>
+                </div>
+                <div class="meta-box">
+                    <div><strong>Screening ID:</strong> {{ screening_id }}</div>
+                    <div><strong>Image ID:</strong> {{ image_id }}</div>
+                    <div><strong>Date:</strong> {{ timestamp }}</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-panel">
+                    <div class="info-label">Image Quality</div>
+                    <div class="info-value">
+                        <span class="badge badge-quality-{{ quality.status.lower() }}">{{ quality.status }}</span>
+                    </div>
+                    <div style="font-size: 12px; margin-top: 6px; color: var(--text-muted);">
+                        Score: {{ quality.score }}/100 | Focus: {{ quality.focus_score }}
+                    </div>
+                    <div style="font-size: 12px; margin-top: 4px;">{{ quality.message }}</div>
+                </div>
+
+                <div class="info-panel">
+                    <div class="info-label">Screening Assessment</div>
+                    {% if prediction %}
+                        <div class="info-value">DR Level {{ prediction.level }}</div>
+                        <div style="font-size: 13px; font-weight: 600; color: var(--text-main);">
+                            {{ prediction.severity }}
+                        </div>
+                        <div style="font-size: 12px; margin-top: 6px;">
+                            Confidence: <strong>{{ prediction.confidence_pct }}</strong> | 
+                            Referable DR: 
+                            <span class="badge badge-referable-{{ 'yes' if prediction.referable else 'no' }}">
+                                {{ prediction.referable_label }}
+                            </span>
+                        </div>
+                    {% else %}
+                        <div class="info-value" style="color: var(--danger);">Unassessable</div>
+                        <div style="font-size: 12px; margin-top: 4px;">Screening stopped due to unusable image quality.</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if explainability and explainability.combined_path %}
+            <div class="section-title">AI Visual Evidence — Grad-CAM</div>
+            <div class="image-container">
+                <div class="image-box">
+                    {% if gradcam_b64 %}
+                        <img src="data:image/jpeg;base64,{{ gradcam_b64 }}" alt="Original vs Grad-CAM">
+                    {% else %}
+                        <img src="{{ explainability.combined_path }}" alt="Original vs Grad-CAM">
+                    {% endif %}
+                    <div class="image-caption">
+                        Left: Preprocessed Retinal Fundus | Right: Grad-CAM Heatmap overlay highlighting regions contributing to prediction.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if lesion_evidence and lesion_evidence.evidence %}
+            <div class="section-title">Experimental Retinal Structure Analysis</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+                {{ lesion_evidence.disclaimer }}
+            </div>
+            <div class="grid-2">
+                {% for item in lesion_evidence.evidence %}
+                <div class="image-box">
+                    {% if item.b64 %}
+                        <img src="data:image/jpeg;base64,{{ item.b64 }}" alt="{{ item.label }}">
+                    {% endif %}
+                    <div style="font-size: 13px; font-weight: 600; margin-top: 6px;">{{ item.label }}</div>
+                    <div class="image-caption">{{ item.description }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="reviewer-section">
+                <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Ophthalmologist Specialist Review (Human-in-the-Loop)</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px;">
+                    <div><strong>Review Status:</strong> {{ review.status }}</div>
+                    <div><strong>Reviewer ID:</strong> {{ review.reviewer or 'Pending Review' }}</div>
+                    <div><strong>Reviewed At:</strong> {{ review.reviewed_at or 'N/A' }}</div>
+                    <div><strong>Override Severity:</strong> {{ review.override_level if review.override_level is not none else 'None' }}</div>
+                </div>
+                {% if review.comments %}
+                <div style="font-size: 12px; margin-top: 8px;"><strong>Comments:</strong> {{ review.comments }}</div>
+                {% endif %}
+            </div>
+
+            <div class="disclaimer-box">
+                <strong>IMPORTANT CLINICAL NOTICE:</strong> This document is an AI-assisted screening report generated for research and prototype validation only. It does NOT constitute a final clinical diagnosis or treatment prescription. Autonomous clinical referral without certified medical review is strictly prohibited.
+            </div>
+
+            <div class="footer">
+                NetraIntelliX Platform — Research & Telemedicine Prototype — SIH 2026
+            </div>
+        </div>
+    </div>
+</body>
+</html>
